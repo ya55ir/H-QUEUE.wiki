@@ -1,9 +1,11 @@
 ## Installer le projet
 ### Cloner le repo
-`mkdir -p ~/code/ya55ir`
-`cd ~/code/ya55ir`
-`gh repo clone ya55ir/H-QUEUE`
-`cd H-QUEUE`
+```bash
+mkdir -p ~/code/ya55ir
+cd ~/code/ya55ir
+gh repo clone ya55ir/H-QUEUE
+cd H-QUEUE
+```
 
 ### Installer les Gems
 > bundle install
