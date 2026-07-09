@@ -29,7 +29,9 @@ rails db:migrate
 
 ## Environnement
 Vérifier que config/environments/development.rb contient bien :
-> config.action_mailer.default_url_options = { host: 'localhost', port: 3000 }
+```ruby
+config.action_mailer.default_url_options = { host: 'localhost', port: 3000 }
+```
 
 ### Lancer le serveur
 ```bash
