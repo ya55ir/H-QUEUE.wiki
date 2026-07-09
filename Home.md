@@ -18,7 +18,11 @@ rails db:create db:migrate db:seed
 ```
 
 ### Fichier .env
-Créer le fichier .env à la racine du projet (non versionné), puis ajouter les variables nécessaires au projet (clés API, secrets, etc. à préciser selon les besoins de H-Queue).
+Créer le fichier .env à la racine du projet (non versionné)
+```bash
+touch .env
+```
+Rajouter les variables nécessaires au projet (clés API, secrets, etc. à préciser selon les besoins de H-Queue).
 
 ### Devise (authentification)
 Le projet utilise la gem devise pour l'authentification. Après un bundle install, si ce n'est pas déjà fait :
