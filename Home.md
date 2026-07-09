@@ -27,9 +27,9 @@ config.action_mailer.default_url_options = { host: 'localhost', port: 3000 }
 rails s
 
 ## Ressources du projet
-Pitch / Specs du projet : https://docs.google.com/presentation/d/1sblTQ4eIvrUSzb-1YniYLFRDsPGI_l6Q-MPC3dOyWvQ/edit
-User Stories & Routes : à compléter
-Schéma de la base de données : à compléter
-Board Kanban : https://github.com/users/ya55ir/projects/2/views/1
-URL de Prod sur Heroku : https://h-queue.herokuapp.com/
-Nom de domaine: www.hqueue.app
+* Pitch / Specs du projet : https://docs.google.com/presentation/d/1sblTQ4eIvrUSzb-1YniYLFRDsPGI_l6Q-MPC3dOyWvQ/edit
+* User Stories & Routes : à compléter
+* Schéma de la base de données : à compléter
+* Board Kanban : https://github.com/users/ya55ir/projects/2/views/1
+* URL de Prod sur Heroku : https://h-queue.herokuapp.com/
+* Nom de domaine: www.hqueue.app
