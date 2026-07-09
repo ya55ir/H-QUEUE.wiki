@@ -8,25 +8,33 @@ cd H-QUEUE
 ```
 
 ### Installer les Gems
-> bundle install
+```bash
+bundle install
+```
 
 ### Setup de la base de données
-> rails db:create db:migrate db:seed
+```bash
+rails db:create db:migrate db:seed
+```
 
 ### Fichier .env
 Créer le fichier .env à la racine du projet (non versionné), puis ajouter les variables nécessaires au projet (clés API, secrets, etc. à préciser selon les besoins de H-Queue).
 
 ### Devise (authentification)
 Le projet utilise la gem devise pour l'authentification. Après un bundle install, si ce n'est pas déjà fait :
-> rails generate devise:install
-> rails db:migrate
+```bash
+rails generate devise:install
+rails db:migrate
+```
 
 ## Environnement
 Vérifier que config/environments/development.rb contient bien :
 > config.action_mailer.default_url_options = { host: 'localhost', port: 3000 }
 
 ### Lancer le serveur
-1. rails s
+```bash
+rails s
+```
 
 ## Ressources du projet
 * Pitch / Specs du projet : https://docs.google.com/presentation/d/1sblTQ4eIvrUSzb-1YniYLFRDsPGI_l6Q-MPC3dOyWvQ/edit
