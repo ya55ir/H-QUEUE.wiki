@@ -82,7 +82,7 @@ ngrok http --url=$NGROK_HOST 3000
 
 ### Tester sur votre smartphone
 
-Ouvrez `https://ton-domaine.ngrok-free.dev` sur votre téléphone. Vous devriez voir cette page :
+Ouvrer `https://ton-domaine.ngrok-free.dev` sur votre téléphone. Vous devriez voir la page ci-desous. Cliquer sur Visite Site.
 
 <details>
 <summary>📱 Voir le rendu attendu</summary>
