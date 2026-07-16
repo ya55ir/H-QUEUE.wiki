@@ -62,7 +62,7 @@ Chaque compte gratuit reçoit **un domaine fixe** (ex avec celui de Nico : `none
 
 ### Configurer le fichier `.env`
 
-Ajoute le domaine (sans `https://`, sans slash) dans le `.env` en local :
+Ajouter le domaine (sans `https://`, sans slash) dans le `.env` en local :
 
 ```
 NGROK_HOST=ton-domaine.ngrok-free.dev
@@ -72,15 +72,17 @@ NGROK_HOST=ton-domaine.ngrok-free.dev
 
 Couper le serveur local puis le relancer pour prendre en charge la mise à jour de la variable d'env.
 
-### Ouvrir le tunnel entre vos localhost et Nrock
+### Ouvrir un tunnel entre votre localhost et Ngrock
+
+Cette commande est un peu un équivalent du Rails s pour Ngrock.
 
 ```
 ngrok http --url=$NGROK_HOST 3000
 ```
 
-> Bien mettre `3000` à la fin, le port du serveur Rails en local.
+### Ouvrir `https://ton-domaine.ngrok-free.dev` sur votre smartphone.
 
-### Ouvrir `https://ton-domaine.ngrok-free.dev` sur l'ordi (ça marche aussi) **et** le smartphone.
+Vous devriez voir cette page.
 
 ## Ressources du projet
 * [Pitch / Specs du projet](https://docs.google.com/presentation/d/1sblTQ4eIvrUSzb-1YniYLFRDsPGI_l6Q-MPC3dOyWvQ/edit)
