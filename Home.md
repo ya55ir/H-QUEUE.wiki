@@ -80,10 +80,16 @@ Cette commande est un peu un équivalent du Rails s pour Ngrock.
 ngrok http --url=$NGROK_HOST 3000
 ```
 
-### Teser sur votre smartphone.
+### Tester sur votre smartphone
 
-Ouvir `https://ton-domaine.ngrok-free.dev`, vous devriez voir cette page.
-<img width="331" alt="nrgock-smartphone" src="https://github.com/user-attachments/assets/46d52fcd-c73f-4f41-8fee-cb029d0f4931" />
+Ouvrez `https://ton-domaine.ngrok-free.dev` sur votre téléphone. Vous devriez voir cette page :
+
+<details>
+<summary>📱 Voir le rendu attendu</summary>
+
+<img width="250" alt="Rendu H-Queue sur smartphone via ngrok" src="https://github.com/user-attachments/assets/46d52fcd-c73f-4f41-8fee-cb029d0f4931" />
+
+</details>
 
 
 ## Ressources du projet
