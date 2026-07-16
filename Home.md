@@ -1,4 +1,5 @@
 ## [[Installer le projet en local|Installer le projet en local]]
+## [[Front composants & workflow|Front composants & workflow]]
 ## [[Tester en local sur son smartphone|Tester en local sur son smartphone]]
 
 ## Ressources du projet
