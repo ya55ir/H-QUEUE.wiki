@@ -42,6 +42,46 @@ config.action_mailer.default_url_options = { host: 'localhost', port: 3000 }
 rails s
 ```
 
+## Tester en local sur son smartphone
+
+Ngrok expose le `localhost:3000` sur une URL publique. C'est utile pour tester depuis son environnement sur un smartphone. Chaque dev utilise **son propre domaine** Ngrock via une variable dans le `.env`.
+
+1. Installer ngrok
+
+```bash
+brew install ngrok
+```
+
+2. Créer un compte gratuit sur https://dashboard.ngrok.com, et ajouter le authtoken généré par Ngrock :
+
+```bash
+ngrok config add-authtoken TON_AUTHTOKEN
+```
+
+Chaque compte gratuit reçoit **un domaine fixe** (ex avec celui de Nico : `noneroded-sanious-indira.ngrok-free.dev`). On ne peut pas le renommer sur le plan gratuit.
+
+3. Configurer le fichier `.env`
+
+Ajoute le domaine (sans `https://`, sans slash) dans le `.env` en local :
+
+```
+NGROK_HOST=ton-domaine.ngrok-free.dev
+```
+
+4. Relancer le serveur local
+
+Couper le serveur local puis le relancer pour prendre en charge la mise à jour de la variable d'env.
+
+5. Ouvrir le tunnel entre vos localhost et Nrock
+
+```
+ngrok http --url=$NGROK_HOST 3000
+```
+
+> Bien mettre `3000` à la fin, le port du serveur Rails en local.
+
+6. Ouvrir `https://ton-domaine.ngrok-free.dev` sur l'ordi (ça marche aussi) **et** le smartphone.
+
 ## Ressources du projet
 * [Pitch / Specs du projet](https://docs.google.com/presentation/d/1sblTQ4eIvrUSzb-1YniYLFRDsPGI_l6Q-MPC3dOyWvQ/edit)
 * [User Stories & Routes](https://docs.google.com/spreadsheets/d/1P__vkFyQCup4hrUgtg3HMLIhZ1ju8Y_g5DE5bOA5sbM/edit?gid=0#gid=0)
