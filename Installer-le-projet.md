@@ -1,1 +1,42 @@
-ça arrive
+### Cloner le repo
+```bash
+mkdir -p ~/code/ya55ir
+cd ~/code/ya55ir
+gh repo clone ya55ir/H-QUEUE
+cd H-QUEUE
+```
+
+### Installer les Gems
+```bash
+bundle install
+```
+
+### Setup de la base de données
+```bash
+rails db:create db:migrate db:seed
+```
+
+### Fichier .env
+Créer le fichier .env à la racine du projet (non versionné)
+```bash
+touch .env
+```
+Rajouter les variables nécessaires au projet (clés API, secrets, etc. à préciser selon les besoins de H-Queue).
+
+### Devise (authentification)
+Le projet utilise la gem devise pour l'authentification. Après un bundle install, si ce n'est pas déjà fait :
+```bash
+rails generate devise:install
+rails db:migrate
+```
+
+### Environnement
+Vérifier que config/environments/development.rb contient bien :
+```ruby
+config.action_mailer.default_url_options = { host: 'localhost', port: 3000 }
+```
+
+### Lancer le serveur
+```bash
+rails s
+```
