@@ -37,7 +37,7 @@ Vérifier que config/environments/development.rb contient bien :
 config.action_mailer.default_url_options = { host: 'localhost', port: 3000 }
 ```
 
-### Lancer le serveur
+## Lancer le serveur
 ```bash
 rails s
 ```
