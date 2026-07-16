@@ -36,15 +36,15 @@ Les couleurs Figma sont des variables SCSS, elles-mêmes branchées sur les coul
 | Bordures                   | `$border`        | `#EAE5D6` | —                                |
 | Texte sur fond navy        | `$text-on-brand` | `#FDFBF3` | —                                |
 
-**Variantes « subtle » (16 %)** — utilisées pour les fonds pâles (badges, rond du feedback) :
+**Variantes « subtle » (16 %)** — utilisées pour les fonds pâles (badges de statut ou type de venues, background de l'icône de la partial feedback) :
 `$brand-subtle`, `$primary-subtle`, `$success-subtle` = la couleur correspondante à 16 % d'opacité.
  
 ## Ce qui est déjà en place sur toute les pages
 
-Dès que vous devez créer une nouvelle vue, **sans rien faire de plus**, vous héritez via le layout (`app/views/layouts/application.html.erb`) des éléments suivants :
+Dès que vous devez créer une nouvelle vue, vous héritez automatiquement via le layout (`app/views/layouts/application.html.erb`) des éléments suivants :
 
-- la **navbar** H-Queue en haut (logo HQ, fond navy)
-- le **footer** en bas (collé en bas de l'écran même si la page est courte)
+- la **navbar** H-Queue en haut
+- le **footer** en bas
 - les **flashes** (messages d'alerte/succès) via `shared/_flashes`
 - les **marges de page** par défaut, alignées sur Figma : **24px** en haut / gauche / droite, **48px** en bas (classe `.page` sur le `<main>`, définie dans `components/_page.scss`)
 
@@ -55,9 +55,9 @@ Donc il ne reste qu'à écrire le **corps** de la page en front + le back néces
 2. **Repérer le composant** dont vous avez besoin (un bouton ? une carte venue ? un compteur de file ? un feedback ?).
 3. **Récupérer le code**, deux cas :
    - **Composant CSS simple** (bouton, badge, form...) → copier le bloc HTML depuis le style guide (`app/views/pages/style_guide.html.erb`) et adapter le contenu.
-   - **Partial** (footer, page title, venue card, counter, feedback) → **rendre la partial**, ex. : `<%= render "shared/venue_card", venue: @venue %>`.
-4. **Besoin d'interactivité sans reload** (recherche live, filtres) → voir la section *Interactivité : Stimulus + Turbo Frame* plus bas.
-5. Si un composant manque ou qu'un composant existant doit évoluer, en parler à l'équipe sur Slack pour qu'un développeur le rajoute (nouveau `_xxx.scss` + import dans `components/_index.scss` + ajout au style guide), plutôt que du style inline dans le HTML ou de la duplication.
+   - **Partial** (voir liste complète plus bas) → **rendre la partial**, ex. : `<%= render "shared/venue_card", venue: @venue %>`.
+4. **Besoin d'interactivité sans reloader la page** (recherche, ...) → voir la section *Interactivité : Stimulus + Turbo Frame* plus bas.
+5. Si un composant manque ou qu'un composant existe et qu'il doit évoluer, en parler à l'équipe sur Slack pour qu'un développeur le rajoute (nouveau `_xxx.scss` + import dans `components/_index.scss` + ajout au style guide), plutôt que du style inline dans le HTML ou de la duplication.
  
 ## Les composants disponibles
  
@@ -73,9 +73,9 @@ Donc il ne reste qu'à écrire le **corps** de la page en front + le back néces
 | `_counter`    | Card "X people ahead of you" + temps d'attente                              | `render "shared/counter", count: @position, wait: @venue.avg_wait_minutes` |
 | `_feedback`   | État plein écran centré : icône + titre + sous-titre. Empty state, confirmation, etc. | `render "shared/feedback", icon: "store", title: "No venues yet", subtitle: "..."` |
 
-> `_feedback` est mutualisé et réutilisé sur plusieurs écrans : `venues-empty-list`, `queue-joined`, `arrival-confirmation`, `arrival-confirmed`. On ne change que les locals (`icon`, `title`, `subtitle`).
+> `_feedback` sera mutualisé et réutilisé sur plusieurs écrans : `venues-empty-list`, `queue-joined`, `arrival-confirmation`, `arrival-confirmed`. On ne change que les locals (`icon`, `title`, `subtitle`).
  
-### Composants CSS (classes à réutiliser dans le HTML)
+### Composants CSS (classes à réutiliser dans le HTML de la vue)
 
 | Composant           | Classe(s)                                                     | Pour quoi                                             |
 | ------------------- | ------------------------------------------------------------- | ----------------------------------------------------- |
@@ -90,13 +90,13 @@ Donc il ne reste qu'à écrire le **corps** de la page en front + le back néces
 
 ## Interactivité : Stimulus + Turbo Frame
 
-Pour mettre à jour une portion de page **sans recharger** (recherche live, filtres), on combine un **Turbo Frame** (zone remplaçable) et un **contrôleur Stimulus** (déclencheur JS). Les contrôleurs sont dans `app/javascript/controllers/` et auto-enregistrés (`eagerLoadControllersFrom`), rien à câbler à la main : le nom de fichier `search_controller.js` donne l'identifiant `search`.
+Pour mettre à jour une portion de page **sans recharger**, on combine un **Turbo Frame** (zone remplaçable) et un **contrôleur Stimulus** (déclencheur JS). Les contrôleurs JS sont dans `app/javascript/controllers/`.
 
-Le pattern, illustré par la recherche de venues (`venues#index`) :
+Ce mode de fonctionnement est illustré par la recherche de venues (`venues#index`) :
 
-1. Un `<form>` de recherche, **hors** de la frame, ciblant la frame via `data-turbo-frame` et portant un contrôleur Stimulus.
-2. Un `turbo_frame_tag "venues_results", target: "_top"` qui enveloppe le résultat (cards ou empty state).
-3. Le contrôleur Stimulus soumet le form à la frappe, avec un **debounce** (~300 ms) pour ne pas envoyer une requête par caractère.
+1. Un `<form>` de recherche, **hors** de la frame, ciblant la frame via `data-turbo-frame` et portant un contrôleur Stimulus pour l'interactivité
+2. Un `turbo_frame_tag "venues_results" qui enveloppe le résultat (cards ou empty state).
+3. Le contrôleur Stimulus soumet le form à la frappe dans le champ de recherche
 
 ```erb
 <%= form_with url: venues_path, method: :get,
