@@ -83,6 +83,7 @@ ngrok http --url=$NGROK_HOST 3000
 ### Teser sur votre smartphone.
 
 Ouvir `https://ton-domaine.ngrok-free.dev`, vous devriez voir cette page.
+<img width="992" height="1600" alt="nrgock-smartphone" src="https://github.com/user-attachments/assets/46d52fcd-c73f-4f41-8fee-cb029d0f4931" />
 
 
 ## Ressources du projet
