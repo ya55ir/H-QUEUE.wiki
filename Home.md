@@ -44,7 +44,7 @@ rails s
 
 ## Tester en local sur son smartphone
 
-Ngrok expose le `localhost:3000` sur une URL publique. C'est utile pour tester depuis son environnement sur un smartphone. Chaque dev utilise **son propre domaine** Ngrock via une variable dans le `.env`.
+Ngrok expose le `localhost:3000` sur une URL publique. C'est utile pour tester depuis son environnement local sur un smartphone. Chaque dev utilise **son propre domaine** Ngrock via une variable dans le `.env`.
 
 1. Installer ngrok
 
