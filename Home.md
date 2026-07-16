@@ -80,9 +80,10 @@ Cette commande est un peu un équivalent du Rails s pour Ngrock.
 ngrok http --url=$NGROK_HOST 3000
 ```
 
-### Ouvrir `https://ton-domaine.ngrok-free.dev` sur votre smartphone.
+### Teser sur votre smartphone.
 
-Vous devriez voir cette page.
+Ouvir `https://ton-domaine.ngrok-free.dev`, vous devriez voir cette page.
+
 
 ## Ressources du projet
 * [Pitch / Specs du projet](https://docs.google.com/presentation/d/1sblTQ4eIvrUSzb-1YniYLFRDsPGI_l6Q-MPC3dOyWvQ/edit)
