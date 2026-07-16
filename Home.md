@@ -31,13 +31,13 @@ rails generate devise:install
 rails db:migrate
 ```
 
-## Environnement
+### Environnement
 Vérifier que config/environments/development.rb contient bien :
 ```ruby
 config.action_mailer.default_url_options = { host: 'localhost', port: 3000 }
 ```
 
-## Lancer le serveur
+### Lancer le serveur
 ```bash
 rails s
 ```
