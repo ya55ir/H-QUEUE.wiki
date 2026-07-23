@@ -16,7 +16,7 @@ bundle install
 rails db:create db:migrate db:seed
 ```
 
-### Fichier .env
+### Variables d'environnement
 Créer le fichier .env à la racine du projet (non versionné)
 ```bash
 touch .env
