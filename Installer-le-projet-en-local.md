@@ -21,7 +21,12 @@ Créer le fichier .env à la racine du projet (non versionné)
 ```bash
 touch .env
 ```
-Rajouter les variables nécessaires au projet (clés API, secrets, etc. à préciser selon les besoins de H-Queue).
+Rajouter les variables Twillio nécessaires au projet
+```ruby
+TWILIO_ACCOUNT_SID=[REMPLACER_PAR_SID]
+TWILIO_AUTH_TOKEN=[REMPLACER_PAR_TOKEN]
+TWILIO_PHONE_NUMBER=REMPLACER_PAR_PHONE_NUMBER]
+```
 
 ### Devise (authentification)
 Le projet utilise la gem devise pour l'authentification. Après un bundle install, si ce n'est pas déjà fait :
