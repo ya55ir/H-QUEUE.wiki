@@ -2,7 +2,7 @@
 ## [[Front composants & workflow|Front composants & workflow]]
 ## [[Tester en local sur son smartphone|Tester en local sur son smartphone]]
 
-## Reste les data de démo en Prod
+## Reset les data de démo en Prod
 ```bash
 heroku run RESET_DEMO_DATA=true rails db:seed
 ```
