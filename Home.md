@@ -2,6 +2,9 @@
 ## [[Front composants & workflow|Front composants & workflow]]
 ## [[Tester en local sur son smartphone|Tester en local sur son smartphone]]
 
+## Reste les data de démo en Prod
+``heroku run RESET_DEMO_DATA=true rails db:seed --app <nom-app>``
+
 ## Ressources du projet
 * [Pitch / Specs du projet](https://docs.google.com/presentation/d/1sblTQ4eIvrUSzb-1YniYLFRDsPGI_l6Q-MPC3dOyWvQ/edit)
 * [User Stories & Routes](https://docs.google.com/spreadsheets/d/1P__vkFyQCup4hrUgtg3HMLIhZ1ju8Y_g5DE5bOA5sbM/edit?gid=0#gid=0)
