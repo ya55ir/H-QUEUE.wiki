@@ -3,7 +3,7 @@
 ## [[Tester en local sur son smartphone|Tester en local sur son smartphone]]
 
 ## Reste les data de démo en Prod
-``heroku run RESET_DEMO_DATA=true rails db:seed --app <nom-app>``
+``heroku run RESET_DEMO_DATA=true rails db:seed``
 
 ## Ressources du projet
 * [Pitch / Specs du projet](https://docs.google.com/presentation/d/1sblTQ4eIvrUSzb-1YniYLFRDsPGI_l6Q-MPC3dOyWvQ/edit)
